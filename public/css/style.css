@@ -1,0 +1,13 @@
+body {
+    background: #1e111e;
+    color: mintcream;
+}
+
+header {
+    display: flex;
+    gap: 1rem;
+}
+
+button {
+    cursor: pointer;
+}

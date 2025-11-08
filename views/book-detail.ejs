@@ -1,0 +1,22 @@
+<main>
+  <h1>Book Details</h1>
+  <div>
+    <p>Title: <span><%=book.title%></span></p>
+    <p>Author: <span><%=book.author%></span></p>
+    <p>Genre: <span><%=book.genre%></span></p>
+    <p>Published Year: <span><%=book.publishedYear%></span></p>
+    <p>
+      Status: <span><%=book.isAvailable ? "Available" : "Not Available"%></span>
+    </p>
+    <button id="deleteBtn" type="button">Delete Book</button>
+  </div>
+</main>
+
+<script>
+  document.getElementById("deleteBtn").addEventListener("click", async () => {
+    const bookId = "<%=book._id.toString()%>";
+    await fetch(`http://localhost:8080/api/v1/book/${bookId}`, {
+      method: "DELETE",
+    });
+  });
+</script>
